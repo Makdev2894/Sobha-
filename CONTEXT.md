@@ -25,7 +25,8 @@
 
 | Project | Page | Notes |
 |---------|------|-------|
-| Sobha One World | `/` | Main project |
+| Main Sobha page | `/` | Lists the three projects; its forms ask which project |
+| Sobha One World | `/sobha-one-world/` | Was the homepage until 23 Dec 2026 |
 | Sobha ParqCity | `/sobha-parqcity/` | Land, homes, dates and RERA numbers from sobha.com |
 | Sobha Aurelia (earlier "Sobha Mullur") | `/sobha-aurelia/` | RERA numbers, wings and dates from the Karnataka RERA portal |
 
@@ -33,7 +34,7 @@
 - Prices for ParqCity and Aurelia are "on request". Aurelia has no confirmed launch date.
 - Every form sends a `project` value. The names in `PROJECTS` in `script.js` must match `PROJECTS` in the Apps Script (`PROPTERRA_CRM/appscripts/sobha-world-city-hoskote.gs`).
 - The live Apps Script keeps the CRM key in its code; the saved copy reads it from Script Properties. Do not paste the saved copy over the live one without setting that property first.
-- When `script.js` or `style.css` changes, update the `?v=` number in all three pages.
+- When `script.js` or `style.css` changes, update the `?v=` number in all four pages.
 
 ---
 

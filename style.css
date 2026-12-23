@@ -1758,3 +1758,44 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
     .project-card { padding: 30px 22px; }
     .project-actions { flex-direction: column; }
 }
+
+/* ── Main Sobha Page ─────────────────────────────────────── */
+.hero-links { border-top: 1px solid rgba(255,255,255,0.15); max-width: 520px; }
+
+.hero-links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+}
+
+.hero-links strong {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--champagne);
+}
+
+.hero-links a:hover, .hero-links a:hover strong { color: var(--white); }
+
+.hero-credit { margin-top: 20px; font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+.projects-grid .project-card { padding: 34px 26px; }
+.projects-grid .project-facts div { font-size: 0.9rem; }
+.projects-grid .project-place { min-height: 3.4em; }
+
+.compact-form .span-all { grid-column: 1 / -1; }
+.compare-table td { vertical-align: top; }
+
+@media (max-width: 992px) {
+    .hero-links { margin: 0 auto; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid .project-place { min-height: 0; }
+}
+
+@media (max-width: 640px) {
+    .phase-table.compare-table td:nth-child(3)::before { content: 'Price: '; }
+}

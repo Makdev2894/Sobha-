@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Sobha World City Hoskote — Landing Page Script
+// Sobha Bengaluru — Landing Page Script
 //
 // SETUP: After deploying your Google Apps Script web app, paste
 // the URL below to enable lead capture.
@@ -39,7 +39,8 @@ var PROJECTS = {
         sizes: {}
     }
 };
-var pageProject  = PROJECTS[document.body.dataset.project] ? document.body.dataset.project : DEFAULT_PROJECT;
+// Empty on the main Sobha page, where the visitor picks the project in the form
+var pageProject  = PROJECTS[document.body.dataset.project] ? document.body.dataset.project : '';
 var modalProject = pageProject;
 
 // ── Modal Contexts ────────────────────────────────────────────
@@ -56,21 +57,21 @@ var MODAL_CONTEXTS = {
         subtitle: 'Share your details and the Sobha World City master plan will download instantly.',
         btnText:  'Download Master Plan',
         type:     'masterplan-request',
-        download: { href: 'Master Plan.png', filename: 'Sobha-World-City-Master-Plan.png' }
+        download: { href: '/Master Plan.png', filename: 'Sobha-World-City-Master-Plan.png' }
     },
     'floorplans': {
         title:    'Download Floor Plans',
         subtitle: 'Share your details and the floor plans will download instantly.',
         btnText:  'Download Floor Plans',
         type:     'floorplan-request',
-        download: { href: 'SOBHA_OneWorld_Merged.pdf', filename: 'Sobha-One-World-Floor-Plans.pdf' }
+        download: { href: '/SOBHA_OneWorld_Merged.pdf', filename: 'Sobha-One-World-Floor-Plans.pdf' }
     },
     'gallery': {
         title:    'Download the Brochure',
         subtitle: 'Share your details and the project brochure will download instantly.',
         btnText:  'Download Brochure',
         type:     'gallery-request',
-        download: { href: 'SOBHA OneWorld Main Brochure.pdf', filename: 'Sobha-One-World-Brochure.pdf' }
+        download: { href: '/SOBHA OneWorld Main Brochure.pdf', filename: 'Sobha-One-World-Brochure.pdf' }
     }
 };
 
@@ -79,8 +80,9 @@ function openModal(context, project) {
     var ctx = MODAL_CONTEXTS[context] || MODAL_CONTEXTS['enquiry'];
     modalProject = PROJECTS[project] ? project : pageProject;
     resetModal();
+    if (modalProjectSelect) modalProjectSelect.value = modalProject;
     applyModalProject(PROJECTS[modalProject]);
-    modalTitle.textContent     = (ctx.type === 'popup-enquiry' && modalProject !== DEFAULT_PROJECT)
+    modalTitle.textContent     = (ctx.type === 'popup-enquiry' && modalProject && (project || modalProject !== DEFAULT_PROJECT))
         ? 'Enquire About ' + modalProject
         : ctx.title;
     modalSubtitle.textContent  = ctx.subtitle;
@@ -102,10 +104,19 @@ function resetModal() {
     modalSubmitBtn.disabled = false;
 }
 
+var modalProjectSelect = popupForm.querySelector('select[name="project"]');
+if (modalProjectSelect) {
+    modalProjectSelect.addEventListener('change', function () {
+        modalProject = this.value;
+        applyModalProject(PROJECTS[modalProject]);
+    });
+}
+
 function applyModalProject(info) {
+    info = info || { badge: 'Sobha Bengaluru', rera: '', sizes: {} };
     document.getElementById('modalBadge').textContent = info.badge;
     document.getElementById('modalRera').textContent =
-        'RERA: ' + info.rera + '. Your details are secure with us.';
+        (info.rera ? 'RERA: ' + info.rera + '. ' : '') + 'Your details are secure with us.';
     popupForm.querySelectorAll('select[name="configuration"] option').forEach(function (opt) {
         if (!opt.value) return;
         opt.textContent = opt.value + (info.sizes[opt.value] ? ' (' + info.sizes[opt.value] + ')' : '');
@@ -173,7 +184,7 @@ document.querySelectorAll('input[name="phone"]').forEach(function (el) {
 
 function collectFormData(form, formType, project) {
     var data = {
-        project: project || pageProject,
+        project: project || pageProject || DEFAULT_PROJECT, // replaced below if the form has a project field
         formType: formType,
         source: window.location.href
     };
