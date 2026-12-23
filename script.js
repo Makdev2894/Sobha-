@@ -19,11 +19,34 @@ var navbar        = document.querySelector('.navbar');
 var hamburger     = document.querySelector('.hamburger');
 var mobileNav     = document.querySelector('.mobile-nav');
 
+// ── Projects ──────────────────────────────────────────────────
+// Names must match the PROJECTS list in the Apps Script backend.
+var DEFAULT_PROJECT = 'Sobha One World';
+var PROJECTS = {
+    'Sobha One World': {
+        badge: 'Now Selling',
+        rera:  'PRM/KA/RERA/1250/304/PR/080526/008634',
+        sizes: { '1 BHK': '740 sq.ft', '2 BHK': '1070 - 1200 sq.ft', '3 BHK': '1525 - 1825 sq.ft', '4 BHK': '2100 - 2425 sq.ft' }
+    },
+    'Sobha ParqCity': {
+        badge: 'RERA Approved',
+        rera:  'PRM/KA/RERA/1251/446/PR/091226/009161, 009162, 009163, 009164',
+        sizes: {}
+    },
+    'Sobha Aurelia': {
+        badge: 'RERA Approved',
+        rera:  'PRM/KA/RERA/1251/446/PR/221226/009196, 009197',
+        sizes: {}
+    }
+};
+var pageProject  = PROJECTS[document.body.dataset.project] ? document.body.dataset.project : DEFAULT_PROJECT;
+var modalProject = pageProject;
+
 // ── Modal Contexts ────────────────────────────────────────────
 var MODAL_CONTEXTS = {
     'enquiry': {
         title:    'Express Your Interest',
-        subtitle: 'Register now for exclusive pre-launch pricing and priority allocation.',
+        subtitle: 'Register now for current pricing and unit availability.',
         btnText:  'Submit Enquiry',
         type:     'popup-enquiry',
         download: null
@@ -52,15 +75,41 @@ var MODAL_CONTEXTS = {
 };
 
 // ── Modal: Open / Close ───────────────────────────────────────
-function openModal(context) {
+function openModal(context, project) {
     var ctx = MODAL_CONTEXTS[context] || MODAL_CONTEXTS['enquiry'];
-    modalTitle.textContent     = ctx.title;
+    modalProject = PROJECTS[project] ? project : pageProject;
+    resetModal();
+    applyModalProject(PROJECTS[modalProject]);
+    modalTitle.textContent     = (ctx.type === 'popup-enquiry' && modalProject !== DEFAULT_PROJECT)
+        ? 'Enquire About ' + modalProject
+        : ctx.title;
     modalSubtitle.textContent  = ctx.subtitle;
     modalSubmitBtn.textContent = ctx.btnText;
     modalFormType.value        = ctx.type;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
     sessionStorage.setItem('popupInteracted', '1');
+}
+
+// Bring the form back after an earlier submission, so a visitor can
+// enquire about a second project without reloading the page.
+function resetModal() {
+    var card = modal.querySelector('.modal-card');
+    if (!card.classList.contains('submitted')) return;
+    card.classList.remove('submitted');
+    card.querySelector('.form-success').remove();
+    popupForm.reset();
+    modalSubmitBtn.disabled = false;
+}
+
+function applyModalProject(info) {
+    document.getElementById('modalBadge').textContent = info.badge;
+    document.getElementById('modalRera').textContent =
+        'RERA: ' + info.rera + '. Your details are secure with us.';
+    popupForm.querySelectorAll('select[name="configuration"] option').forEach(function (opt) {
+        if (!opt.value) return;
+        opt.textContent = opt.value + (info.sizes[opt.value] ? ' (' + info.sizes[opt.value] + ')' : '');
+    });
 }
 
 function closeModal() {
@@ -86,7 +135,7 @@ document.querySelector('.modal-close').addEventListener('click', closeModal);
 document.querySelectorAll('[data-modal]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
         e.preventDefault();
-        openModal(this.dataset.modal);
+        openModal(this.dataset.modal, this.dataset.project);
     });
 });
 
@@ -122,8 +171,9 @@ document.querySelectorAll('input[name="phone"]').forEach(function (el) {
     el.addEventListener('input', function () { el.setCustomValidity(''); });
 });
 
-function collectFormData(form, formType) {
+function collectFormData(form, formType, project) {
     var data = {
+        project: project || pageProject,
         formType: formType,
         source: window.location.href
     };
@@ -143,12 +193,19 @@ function showSuccess(container) {
         gtag('event', 'generate_lead', { 'send_to': 'G-QX01307QV4' });
         gtag('event', 'conversion', { 'send_to': 'AW-18033548473/Z4jJCJTeo6EcELm5iJdD' });
     }
-    container.innerHTML =
+    var successHtml =
         '<div class="form-success">' +
         '  <div class="success-icon">&#10003;</div>' +
         '  <h4>Thank You!</h4>' +
         '  <p>Our property consultant will reach out to you shortly.</p>' +
         '</div>';
+    // The popup is reused, so hide its form instead of replacing it
+    if (container.classList.contains('modal-card')) {
+        container.classList.add('submitted');
+        container.insertAdjacentHTML('beforeend', successHtml);
+    } else {
+        container.innerHTML = successHtml;
+    }
 }
 
 function submitToSheet(data, submitBtn, successContainer) {
@@ -210,7 +267,7 @@ if (popupForm) {
     popupForm.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!validatePhone(this)) return;
-        var data = collectFormData(this, modalFormType.value);
+        var data = collectFormData(this, modalFormType.value, modalProject);
         var btn = this.querySelector('[type="submit"]');
         submitToSheet(data, btn, this.closest('.modal-card'));
     });
