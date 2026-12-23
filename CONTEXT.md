@@ -1,6 +1,6 @@
 # Sobha Hoskote Landing Page — Session Context
 
-> Last updated: 2026-05-14  
+> Last updated: 2026-12-23  
 > Use this file to resume work in a new conversation.
 
 ---
@@ -15,14 +15,26 @@
 
 ---
 
-## Current Branch State
+## How It Is Published
 
-| Branch | Status |
-|--------|--------|
-| `main` | Last deployed; has GSC tag, GA4 tag, Google Ads tag |
-| `dev`  | **Active work branch** — includes all fixes below; NOT yet merged to main |
+- Hosting is **Firebase** (project `sobha-hoskote-landing`). A push to `main` publishes automatically through GitHub Actions.
+- The Netlify project with the same name is an old copy from May 2026 and is not used by the domain.
+- Work on `dev`, then merge to `main`.
 
-**Pending action**: Merge `dev` → `main` and deploy to production.
+## Projects on the Site (added 23 Dec 2026)
+
+| Project | Page | Notes |
+|---------|------|-------|
+| Main Sobha page | `/` | Lists the three projects; its forms ask which project |
+| Sobha One World | `/sobha-one-world/` | Was the homepage until 23 Dec 2026 |
+| Sobha ParqCity | `/sobha-parqcity/` | Land, homes, dates and RERA numbers from sobha.com |
+| Sobha Aurelia (earlier "Sobha Mullur") | `/sobha-aurelia/` | RERA numbers, wings and dates from the Karnataka RERA portal |
+
+- Sizes, nearby distances, and Aurelia land and home count come from broker sites. Replace them with Sobha's own figures when available.
+- Prices for ParqCity and Aurelia are "on request". Aurelia has no confirmed launch date.
+- Every form sends a `project` value. The names in `PROJECTS` in `script.js` must match `PROJECTS` in the Apps Script (`PROPTERRA_CRM/appscripts/sobha-world-city-hoskote.gs`).
+- The live Apps Script keeps the CRM key in its code; the saved copy reads it from Script Properties. Do not paste the saved copy over the live one without setting that property first.
+- When `script.js` or `style.css` changes, update the `?v=` number in all four pages.
 
 ---
 
@@ -131,12 +143,3 @@
 | Google Ads | `AW-18033548473` |
 | Conversion label | `Z4jJCJTeo6EcELm5iJdD` |
 | GSC verification | `google2a9aad1626ef5ad7` |
-
----
-
-## Next Steps
-
-- [ ] Merge `dev` → `main`: `git checkout main && git merge dev`
-- [ ] Push to remote / deploy to `sobhaofficial.co.in`
-- [ ] In Google Search Console: switch verification method to **"HTML tag"** and click Verify
-- [ ] Test a live lead submission and confirm `generate_lead` appears in GA4 Realtime
