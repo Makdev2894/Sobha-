@@ -1841,3 +1841,58 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 
 .swipe-hint { display: none; padding: 10px 20px; font-size: 0.85rem; color: var(--text-muted); }
 @media (max-width: 768px) { .swipe-hint { display: block; } }
+
+/* ── Project heroes with artwork ──────────────────────────── */
+.hero--parqcity { --scene: url('hero-parqcity.webp'); --scene-m: url('hero-parqcity-mobile.webp'); --ground: #0a111e; --shade: 10, 20, 36; }
+.hero--aurelia  { --scene: url('hero-aurelia.webp');  --scene-m: url('hero-aurelia-mobile.webp');  --ground: #1b1218; --shade: 28, 18, 24; }
+
+.hero--parqcity, .hero--aurelia {
+    min-height: 100vh;
+    padding: 130px 0 90px;
+    background-color: var(--ground);
+    background-image:
+        linear-gradient(rgba(var(--shade), 0.75), rgba(var(--shade), 0) 150px),
+        linear-gradient(90deg, rgba(var(--shade), 0.94) 0%, rgba(var(--shade), 0.84) 36%, rgba(var(--shade), 0) 60%),
+        var(--scene);
+    background-size: cover;
+    background-position: center bottom;
+}
+@media (max-width: 768px) { .hero--parqcity .hero-subtitle, .hero--aurelia .hero-subtitle { margin-bottom: 0; line-height: 1.6; } }
+.hero--parqcity .hero-title em, .hero--aurelia .hero-title em { display: block; }
+.hero--parqcity .hero-subtitle, .hero--aurelia .hero-subtitle { color: rgba(255,255,255,0.86); font-weight: 400; }
+.hero--parqcity .stat-label, .hero--aurelia .stat-label { color: rgba(255,255,255,0.8); }
+.hero--parqcity .hero-form-card, .hero--aurelia .hero-form-card { background-color: rgba(var(--shade), 0.84); }
+.hero--parqcity .form-disclaimer, .hero--aurelia .form-disclaimer { color: rgba(255,255,255,0.65); }
+
+.hero-art-note {
+    position: absolute;
+    left: max(24px, calc((100% - 1136px) / 2));
+    right: 24px;
+    bottom: 20px;
+    z-index: 2;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.75);
+}
+
+@media (max-width: 1000px) {
+    .hero--parqcity, .hero--aurelia {
+        background-image: linear-gradient(rgba(var(--shade), 0.6), rgba(var(--shade), 0.3)), var(--scene);
+    }
+}
+@media (max-width: 768px) {
+    .hero--parqcity, .hero--aurelia {
+        padding: 120px 0 60px;
+        background-image: linear-gradient(rgba(var(--shade), 0.5), rgba(var(--shade), 0) 420px), var(--scene-m);
+        background-size: 100% auto;
+        background-position: top center;
+        background-repeat: no-repeat;
+    }
+    .hero--parqcity .hero-stats, .hero--aurelia .hero-stats {
+        margin-top: 180px;
+        padding: 12px 0;
+        background-color: rgba(var(--shade), 0.84);
+        border: 1px solid var(--border-gold);
+    }
+}
+
+@media (max-width: 768px) { .hero-art-note { text-align: center; left: 24px; } }
