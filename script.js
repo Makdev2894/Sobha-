@@ -21,7 +21,7 @@ var PROJECTS = ['Sobha One World', 'Sobha ParqCity', 'Sobha Aurelia'];
 var pageProject = PROJECTS.indexOf(document.body.dataset.project) !== -1 ? document.body.dataset.project : '';
 
 // ── Chat ──────────────────────────────────────────────────────
-// chatbot.js draws the chat from window.LPCHAT. It opens by itself after 5 seconds, once per session.
+// chatbot.js draws the chat from window.LPCHAT. It opens by itself after 5 seconds, once per session on each page.
 // Keep these answers in step with the facts on each page.
 var AGENT_LINE = 'Propterra Advisors, authorised marketing partner. K-RERA agent PRM/KA/RERA/1251/309/AG/260428/007167. ';
 var CHATS = {
@@ -73,13 +73,23 @@ var CHATS = {
 var chat = CHATS[pageProject];
 var chatConfig = '';   // home type, when a price-table button opened the chat
 
+// chatbot.js remembers one opening for the whole site ('lpc_seen'). Keep that per page instead.
+try {
+    var chatSeenKey = 'chat_seen:' + (pageProject || 'main');
+    if (sessionStorage.getItem(chatSeenKey)) sessionStorage.setItem('lpc_seen', '1');
+    else sessionStorage.removeItem('lpc_seen');
+    window.addEventListener('pagehide', function () {
+        if (sessionStorage.getItem('lpc_seen')) sessionStorage.setItem(chatSeenKey, '1');
+    });
+} catch (e) { /* storage unavailable */ }
+
 window.LPCHAT = {
     project: chat.project,
     greeting: chat.greeting,
     disclosure: chat.disclosure,
     topics: chat.topics,
     whatsapp: '919730371370',
-    autoOpenMs: 5000,  // opens by itself once per session, across all pages
+    autoOpenMs: 5000,  // opens by itself once per session on each page
     blockers: '.mobile-nav.open',   // wait while the phone menu is open
     theme: { dark: '#0a1628', accent: '#c9a96e', onAccent: '#0a1628', font: "'Outfit', sans-serif" },
     avoid: '#heroLeadForm button[type="submit"], #ctaLeadForm button[type="submit"]',

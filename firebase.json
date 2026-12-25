@@ -29,6 +29,15 @@
             "value": "public, max-age=2592000"
           }
         ]
+      },
+      {
+        "regex": "^/([^.]*/)?$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }
