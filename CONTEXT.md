@@ -155,3 +155,5 @@
 - `firebase.json` holds the redirects (`/sobha-mullur`, `/sobha-hoskote`) and image caching.
 - ParqCity home types, sizes and starting price match sobha.com (25 Dec 2026). Sobha's floor-plan PDF also shows a 769 sq. ft. 1 BHK in Wing 19, but Sobha does not advertise it.
 - ParqCity hero is Sobha's own banner. The Aurelia hero shows the earlier Mullur/Biopolis concept, so keep its caption until official art is available.
+- Main page logo is `logo-bengaluru.svg` (three towers, one per project, beside Sobha's unaltered wordmark). Main page hero uses `card-*.webp`.
+- Hero images are real `<img>` tags with alt text, so search engines can read them. Do not move them back into CSS.

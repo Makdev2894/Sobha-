@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sobhaofficial.co.in/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://sobhaofficial.co.in/card-one-world.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/card-parqcity.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/card-aurelia.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-one-world/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://sobhaofficial.co.in/hero-bg.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/amenities.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/one-world-map.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-parqcity/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://sobhaofficial.co.in/hero-parqcity.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-aurelia/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <image:image><image:loc>https://sobhaofficial.co.in/hero-aurelia.webp</image:loc></image:image>
   </url>
 </urlset>
