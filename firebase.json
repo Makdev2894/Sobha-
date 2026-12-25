@@ -7,6 +7,29 @@
       "**/.*/**",
       "**/node_modules/**",
       "CONTEXT.md"
+    ],
+    "redirects": [
+      {
+        "source": "/sobha-mullur{,/**}",
+        "destination": "/sobha-aurelia/",
+        "type": 301
+      },
+      {
+        "source": "/sobha-hoskote{,/**}",
+        "destination": "/sobha-one-world/",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(webp|jpg|png|svg)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      }
     ]
   }
 }
