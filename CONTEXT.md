@@ -159,7 +159,7 @@
 
 ## Chat (25 Dec 2026)
 
-- No popups on any page, by the owner's decision. The chat opens only when tapped (`autoOpenMs: 0`). Do not add an auto-open.
+- No other popups on any page, by the owner's decision. The chat opens by itself after 5 seconds, once per session across all pages (`autoOpenMs: 5000`). It waits while a visitor is filling a form and stays closed after an enquiry.
 - `chatbot.js` is the shared widget; do not edit it. Topics, answers and settings are in `CHATS` in `script.js`. Update them when facts change.
 - `data-chat="<intent>"` on a button opens that topic; empty opens the topic list. `data-config` passes the home type.
 - Chat leads are saved with form `chat`, plus Asked for, Planning to buy and Consent (sheet columns I to K). They have no email address.
