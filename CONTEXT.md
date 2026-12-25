@@ -114,7 +114,7 @@
 |------|---------|
 | `index.html` | Main HTML — all content, meta tags, structured data |
 | `style.css` | All styles — ~1300+ lines |
-| `script.js` | All JS — modal, forms, GA tracking, hamburger nav, scroll reveal |
+| `script.js` | All JS — chat settings and answers, forms, GA tracking, hamburger nav, scroll reveal |
 | `Master Plan.png` | Downloadable master plan asset (triggered after masterplan form submit) |
 | `Google map pin.png` | Location map image |
 | `sitemap.xml` | XML sitemap for SEO |
@@ -128,7 +128,6 @@
 |---------|----------|-------------------|
 | `#heroLeadForm` | Hero section card | `.hero-form-card` |
 | `#ctaLeadForm` | CTA section | `.cta-form-container` |
-| `#popupForm` | Modal popup | `.modal-card` |
 
 - All forms POST to Google Apps Script: `SCRIPT_URL` in `script.js`
 - All forms trigger `generate_lead` (GA4) + conversion (Google Ads) on success
@@ -157,3 +156,10 @@
 - ParqCity hero is Sobha's own banner. The Aurelia hero shows the earlier Mullur/Biopolis concept, so keep its caption until official art is available.
 - Main page logo is `logo-bengaluru.svg` (three towers, one per project, beside Sobha's unaltered wordmark). Main page hero uses `card-*.webp`.
 - Hero images are real `<img>` tags with alt text, so search engines can read them. Do not move them back into CSS.
+
+## Chat (25 Dec 2026)
+
+- No popups on any page, by the owner's decision. The chat opens only when tapped (`autoOpenMs: 0`). Do not add an auto-open.
+- `chatbot.js` is the shared widget; do not edit it. Topics, answers and settings are in `CHATS` in `script.js`. Update them when facts change.
+- `data-chat="<intent>"` on a button opens that topic; empty opens the topic list. `data-config` passes the home type.
+- Chat leads are saved with form `chat`, plus Asked for, Planning to buy and Consent (sheet columns I to K). They have no email address.

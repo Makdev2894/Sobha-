@@ -1161,118 +1161,6 @@ h3 { font-size: 1.75rem; }
     letter-spacing: 0.04em;
 }
 
-/* ── Modal ───────────────────────────────────────────────── */
-@keyframes modalFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes modalSlideUp {
-    from { opacity: 0; transform: translateY(32px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-.modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(6, 13, 26, 0.9);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    backdrop-filter: blur(6px);
-    animation: modalFadeIn 0.3s ease;
-}
-
-.modal-overlay.active { display: flex; }
-
-.modal-card {
-    background: var(--white);
-    border-radius: 2px;
-    border-top: 3px solid var(--champagne);
-    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
-    padding: 44px 38px;
-    width: 100%;
-    max-width: 460px;
-    position: relative;
-    animation: modalSlideUp 0.4s ease;
-}
-
-.modal-close {
-    position: absolute;
-    top: 16px;
-    right: 20px;
-    background: none;
-    border: none;
-    font-size: 1.6rem;
-    color: var(--text-muted);
-    cursor: pointer;
-    line-height: 1;
-    transition: color 0.2s;
-    padding: 0;
-}
-
-.modal-close:hover { color: var(--navy); }
-
-.modal-badge {
-    display: inline-block;
-    border: 1px solid var(--border-gold);
-    color: var(--champagne);
-    padding: 4px 12px;
-    border-radius: 1px;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-}
-
-.modal-card h3 {
-    font-size: 1.65rem;
-    font-weight: 400;
-    margin-bottom: 8px;
-}
-
-.modal-card > p {
-    color: var(--text-muted);
-    font-size: 0.88rem;
-    margin-bottom: 24px;
-    line-height: 1.65;
-}
-
-/* Form inputs inside modal (light background) */
-.modal-card .form-group input,
-.modal-card .form-group select {
-    background-color: var(--ivory);
-    border: 1px solid var(--border-fine);
-    color: var(--text-primary);
-}
-
-.modal-card .form-group input::placeholder {
-    color: var(--text-muted);
-}
-
-.modal-card .form-group select {
-    color: var(--text-muted);
-}
-
-.modal-card .form-group select option {
-    background: var(--white);
-    color: var(--text-primary);
-}
-
-.modal-card .form-group input:focus,
-.modal-card .form-group select:focus {
-    border-color: var(--champagne);
-    background-color: var(--white);
-    color: var(--text-primary);
-}
-
-.modal-card .form-disclaimer {
-    color: var(--text-muted) !important;
-}
-
 /* Success State */
 .form-success {
     text-align: center;
@@ -1440,12 +1328,7 @@ h3 { font-size: 1.75rem; }
 
     .compact-form { grid-template-columns: 1fr; }
 
-    .modal-card {
-        padding: 32px 24px;
-        max-width: 100%;
-    }
 
-    .modal-card h3 { font-size: 1.4rem; }
 }
 
 @media (max-width: 768px) {
@@ -1586,56 +1469,6 @@ h3 { font-size: 1.75rem; }
 
     .timeline-item { padding: 0; }
 }
-
-/* ── WhatsApp FAB ────────────────────────────────────────── */
-.whatsapp-fab {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 999;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background-color: #25D366;
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    transition: all 0.2s ease;
-}
-
-.whatsapp-fab:hover {
-    transform: scale(1.1);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-}
-
-/* Repeating ring pulse — drawn behind the button, never blocks clicks */
-.whatsapp-fab::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-color: #25D366;
-    z-index: -1;
-    pointer-events: none;
-    animation: whatsappPulse 2s ease-out infinite;
-}
-
-@keyframes whatsappPulse {
-    0%   { transform: scale(1);   opacity: 0.7; }
-    70%  { transform: scale(1.8); opacity: 0;   }
-    100% { transform: scale(1.8); opacity: 0;   }
-}
-
-/* Accessibility: respect reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-    .whatsapp-fab::before { animation: none; }
-    .whatsapp-fab { transition: none; }
-}
-
-/* ── Popup after submission ──────────────────────────────── */
-.modal-card.submitted > *:not(.modal-close):not(.form-success) { display: none; }
 
 /* ── New Projects ────────────────────────────────────────── */
 a.timeline-item:hover .timeline-date { text-decoration: underline; text-underline-offset: 4px; }
@@ -1928,3 +1761,5 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
     .hero-card-text strong { font-size: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-cards img { transition: none; } }
+
+.form-error { grid-column: 1 / -1; margin-top: 10px; color: #ffb4a8; font-size: 0.88rem; text-align: center; }
