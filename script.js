@@ -7,12 +7,6 @@
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybSQmQfpiVF0nZHQgDBbkRA5h65nwVNiEoFmWdpbJKtI6jOyQEt_RRK8dLRJ-zTaVj/exec';
 
 // ── DOM References ────────────────────────────────────────────
-var modal         = document.getElementById('popupModal');
-var modalTitle    = document.getElementById('modalTitle');
-var modalSubtitle = document.getElementById('modalSubtitle');
-var modalFormType = document.getElementById('modalFormType');
-var modalSubmitBtn = document.getElementById('modalSubmitBtn');
-var popupForm     = document.getElementById('popupForm');
 var heroForm      = document.getElementById('heroLeadForm');
 var ctaForm       = document.getElementById('ctaLeadForm');
 var navbar        = document.querySelector('.navbar');
@@ -22,142 +16,111 @@ var mobileNav     = document.querySelector('.mobile-nav');
 // ── Projects ──────────────────────────────────────────────────
 // Names must match the PROJECTS list in the Apps Script backend.
 var DEFAULT_PROJECT = 'Sobha One World';
-var PROJECTS = {
+var PROJECTS = ['Sobha One World', 'Sobha ParqCity', 'Sobha Aurelia'];
+// Empty on the main Sobha page, where the visitor picks the project
+var pageProject = PROJECTS.indexOf(document.body.dataset.project) !== -1 ? document.body.dataset.project : '';
+
+// ── Chat ──────────────────────────────────────────────────────
+// chatbot.js draws the chat from window.LPCHAT. It opens only when tapped.
+// Keep these answers in step with the facts on each page.
+var AGENT_LINE = 'Propterra Advisors, authorised marketing partner. K-RERA agent PRM/KA/RERA/1251/309/AG/260428/007167. ';
+var CHATS = {
     'Sobha One World': {
-        badge: 'Now Selling',
-        rera:  'PRM/KA/RERA/1250/304/PR/080526/008634 to 008639',
-        sizes: {}
+        project: 'Sobha One World',
+        disclosure: AGENT_LINE + 'Project RERA PRM/KA/RERA/1250/304/PR/080526/008634 to 008639.',
+        topics: [
+            { label: 'Price', intent: 'pricing', answer: ['1 BHK from \u20b91.09 Cr, 2 BHK from \u20b91.58 Cr, 3 BHK from \u20b92.25 Cr and 4 BHK from \u20b93.14 Cr.', 'Prices are indicative and vary by floor and wing.'] },
+            { label: 'Floor plans', intent: 'floorplan', file: '/SOBHA_OneWorld_Merged.pdf', fileLabel: 'Download floor plans', button: 'Get the floor plans' },
+            { label: 'Brochure', intent: 'brochure', file: '/SOBHA%20OneWorld%20Main%20Brochure.pdf', fileLabel: 'Download brochure' },
+            { label: 'Master plan', intent: 'masterplan', file: '/Master%20Plan.png', fileLabel: 'Download master plan', button: 'Get the master plan' },
+            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Old Madras Road, near the Hoskote Toll Gate.', 'Orion Uptown Mall is about 2 km away and ITPL, Whitefield about 10 km.'] },
+            { label: 'Site visit', intent: 'site-visit' }
+        ]
     },
     'Sobha ParqCity': {
-        badge: 'RERA Approved',
-        rera:  'PRM/KA/RERA/1251/446/PR/091226/009161, 009162, 009163, 009164',
-        sizes: {}
+        project: 'Sobha ParqCity',
+        disclosure: AGENT_LINE + 'Project RERA PRM/KA/RERA/1251/446/PR/091226/009161 to 009164.',
+        topics: [
+            { label: 'Price', intent: 'pricing', answer: ['Sobha lists a starting price of \u20b92 Cr.', 'The price depends on the home size, floor and wing.'] },
+            { label: 'Home sizes', intent: 'floorplan', button: 'Request floor plans', answer: ['2, 3 and 4 BHK homes of 1,113 to 2,898 sq. ft. saleable area.', 'RERA carpet area is about 714 to 1,801 sq. ft.'] },
+            { label: 'Completion date', intent: 'completion', button: 'Request a call back', answer: ['The RERA completion dates run from 30 June 2033 for Phase 1 to 30 June 2035 for Phase 4.'] },
+            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Hennur Road, North Bengaluru 560077.', 'Bhartiya City is about 5 km away and Manyata Tech Park about 8 km.'] },
+            { label: 'Site visit', intent: 'site-visit' }
+        ]
     },
     'Sobha Aurelia': {
-        badge: 'RERA Approved',
-        rera:  'PRM/KA/RERA/1251/446/PR/221226/009196, 009197',
-        sizes: {}
+        project: 'Sobha Aurelia',
+        disclosure: AGENT_LINE + 'Project RERA PRM/KA/RERA/1251/446/PR/221226/009196 and 009197.',
+        topics: [
+            { label: 'Launch updates', intent: 'launch', button: 'Tell me when it launches', answer: ['Sobha has not announced a launch date that we can confirm.', 'Karnataka RERA approved the project on 22 December 2026.'] },
+            { label: 'Price', intent: 'pricing', button: 'Send me the price list', answer: ['There is no official price list yet. We can send it to you once it is out.'] },
+            { label: 'Completion date', intent: 'completion', button: 'Request a call back', answer: ['The RERA completion dates are 31 October 2032 for Phase 1 and 31 December 2033 for Phase 2.'] },
+            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is at Mullur, off Sarjapur Road, 560035.', 'The Wipro campus at Kodathi is about 1.5 km away.'] }
+        ]
+    },
+    // Main page: the visitor picks a project, and the lead is filed under it
+    '': {
+        project: 'Sobha Bengaluru',
+        greeting: 'Hi, which Sobha project would you like to know about?',
+        disclosure: AGENT_LINE,
+        topics: [
+            { label: 'Sobha One World', intent: 'project-one-world', project: 'Sobha One World', button: 'Send me the details', answer: ['1 to 4 BHK homes on Old Madras Road, Hoskote, from \u20b91.09 Cr.', 'Prices are indicative. First phase due 31 July 2032.'] },
+            { label: 'Sobha ParqCity', intent: 'project-parqcity', project: 'Sobha ParqCity', button: 'Send me the details', answer: ['2, 3 and 4 BHK homes on Hennur Road, from \u20b92 Cr as listed by Sobha.', 'First phase due 30 June 2033.'] },
+            { label: 'Sobha Aurelia', intent: 'project-aurelia', project: 'Sobha Aurelia', button: 'Send me the details', answer: ['1 to 4 BHK homes at Mullur, off Sarjapur Road.', 'The price list and launch date are not out yet. First phase due 31 October 2032.'] }
+        ]
     }
 };
-// Empty on the main Sobha page, where the visitor picks the project in the form
-var pageProject  = PROJECTS[document.body.dataset.project] ? document.body.dataset.project : '';
-var modalProject = pageProject;
+var chat = CHATS[pageProject];
+var chatConfig = '';   // home type, when a price-table button opened the chat
 
-// ── Modal Contexts ────────────────────────────────────────────
-var MODAL_CONTEXTS = {
-    'enquiry': {
-        title:    'Express Your Interest',
-        subtitle: 'Register now for current pricing and unit availability.',
-        btnText:  'Submit Enquiry',
-        type:     'popup-enquiry',
-        download: null
-    },
-    'masterplan': {
-        title:    'Download the Master Plan',
-        subtitle: 'Share your details and the Sobha World City master plan will download instantly.',
-        btnText:  'Download Master Plan',
-        type:     'masterplan-request',
-        download: { href: '/Master Plan.png', filename: 'Sobha-World-City-Master-Plan.png' }
-    },
-    'floorplans': {
-        title:    'Download Floor Plans',
-        subtitle: 'Share your details and the floor plans will download instantly.',
-        btnText:  'Download Floor Plans',
-        type:     'floorplan-request',
-        download: { href: '/SOBHA_OneWorld_Merged.pdf', filename: 'Sobha-One-World-Floor-Plans.pdf' }
-    },
-    'gallery': {
-        title:    'Download the Brochure',
-        subtitle: 'Share your details and the project brochure will download instantly.',
-        btnText:  'Download Brochure',
-        type:     'gallery-request',
-        download: { href: '/SOBHA OneWorld Main Brochure.pdf', filename: 'Sobha-One-World-Brochure.pdf' }
+window.LPCHAT = {
+    project: chat.project,
+    greeting: chat.greeting,
+    disclosure: chat.disclosure,
+    topics: chat.topics,
+    whatsapp: '919730371370',
+    autoOpenMs: 0,     // never opens by itself
+    theme: { dark: '#0a1628', accent: '#c9a96e', onAccent: '#0a1628', font: "'Outfit', sans-serif" },
+    avoid: '#heroLeadForm button[type="submit"], #ctaLeadForm button[type="submit"]',
+    submit: function (lead) {
+        var topic = chat.topics.filter(function (t) { return t.intent === lead.intent; })[0] || {};
+        return postLead({
+            project: topic.project || pageProject || DEFAULT_PROJECT,
+            formType: 'chat',
+            source: window.location.href,
+            fullName: lead.name,
+            email: '',
+            phone: lead.mobile,
+            configuration: chatConfig,
+            intent: lead.intent,
+            timeline: lead.timeline,
+            consentText: lead.consentText
+        }).then(function () { trackLead(); return true; }, function () { return false; });
     }
 };
 
-// ── Modal: Open / Close ───────────────────────────────────────
-function openModal(context, project) {
-    var ctx = MODAL_CONTEXTS[context] || MODAL_CONTEXTS['enquiry'];
-    modalProject = PROJECTS[project] ? project : pageProject;
-    resetModal();
-    if (modalProjectSelect) modalProjectSelect.value = modalProject;
-    applyModalProject(PROJECTS[modalProject]);
-    modalTitle.textContent     = (ctx.type === 'popup-enquiry' && modalProject && (project || modalProject !== DEFAULT_PROJECT))
-        ? 'Enquire About ' + modalProject
-        : ctx.title;
-    modalSubtitle.textContent  = ctx.subtitle;
-    modalSubmitBtn.textContent = ctx.btnText;
-    modalFormType.value        = ctx.type;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    sessionStorage.setItem('popupInteracted', '1');
+// Every data-chat button opens the chat. A value starts that topic.
+function openChat(intent, project, config) {
+    var root = document.getElementById('lpc-root');
+    if (!root) return;
+    if (root.querySelector('.lpc-panel').hidden) root.querySelector('.lpc-launch').click();
+    root.querySelector('[data-restart]').click();
+    chatConfig = config || '';
+    var index = chat.topics.findIndex(function (t) { return project ? t.project === project : intent && t.intent === intent; });
+    if (index !== -1) root.querySelector('[data-topic="' + index + '"]').click();
 }
 
-// Bring the form back after an earlier submission, so a visitor can
-// enquire about a second project without reloading the page.
-function resetModal() {
-    var card = modal.querySelector('.modal-card');
-    if (!card.classList.contains('submitted')) return;
-    card.classList.remove('submitted');
-    card.querySelector('.form-success').remove();
-    popupForm.reset();
-    modalSubmitBtn.disabled = false;
-}
-
-var modalProjectSelect = popupForm.querySelector('select[name="project"]');
-if (modalProjectSelect) {
-    modalProjectSelect.addEventListener('change', function () {
-        modalProject = this.value;
-        applyModalProject(PROJECTS[modalProject]);
-    });
-}
-
-function applyModalProject(info) {
-    info = info || { badge: 'Sobha Bengaluru', rera: '', sizes: {} };
-    document.getElementById('modalBadge').textContent = info.badge;
-    document.getElementById('modalRera').textContent =
-        (info.rera ? 'RERA: ' + info.rera + '. ' : '') + 'Your details are secure with us.';
-    popupForm.querySelectorAll('select[name="configuration"] option').forEach(function (opt) {
-        if (!opt.value) return;
-        opt.textContent = opt.value + (info.sizes[opt.value] ? ' (' + info.sizes[opt.value] + ')' : '');
-    });
-}
-
-function closeModal() {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-}
-
-// Close on overlay background click
-modal.addEventListener('click', function (e) {
-    if (e.target === modal) closeModal();
-});
-
-// Close on Escape key
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-});
-
-// Close button (×)
-document.querySelector('.modal-close').addEventListener('click', closeModal);
-
-// ── CTA Button Interceptors ───────────────────────────────────
-// All buttons with data-modal="enquiry" open the popup
-document.querySelectorAll('[data-modal]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        openModal(this.dataset.modal, this.dataset.project);
+document.querySelectorAll('[data-chat]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        closeMobileNav();
+        openChat(this.dataset.chat, this.dataset.project, this.dataset.config);
     });
 });
 
-// ── Auto-popup: 5 seconds after page load ────────────────────
-if (!sessionStorage.getItem('popupInteracted')) {
-    setTimeout(function () {
-        if (!modal.classList.contains('active')) {
-            openModal('enquiry');
-        }
-    }, 5000);
-}
+// The home type applies only to the enquiry it was picked for
+document.addEventListener('click', function (e) {
+    if (e.isTrusted && e.target.closest && e.target.closest('#lpc-root [data-restart]')) chatConfig = '';
+});
 
 // ── Form Helpers ──────────────────────────────────────────────
 // Indian mobile: 10 digits, starts with 6/7/8/9. Strips spaces, dashes, +91, leading 0.
@@ -182,72 +145,56 @@ document.querySelectorAll('input[name="phone"]').forEach(function (el) {
     el.addEventListener('input', function () { el.setCustomValidity(''); });
 });
 
-function collectFormData(form, formType, project) {
+function collectFormData(form, formType) {
     var data = {
-        project: project || pageProject || DEFAULT_PROJECT, // replaced below if the form has a project field
+        project: pageProject || DEFAULT_PROJECT, // replaced below if the form has a project field
         formType: formType,
         source: window.location.href
     };
     var elements = form.elements;
     for (var i = 0; i < elements.length; i++) {
         var el = elements[i];
-        if (el.name && el.name !== 'formType' && el.type !== 'submit') {
+        if (el.name && el.type !== 'submit') {
             data[el.name] = el.value;
         }
     }
     return data;
 }
 
-function showSuccess(container) {
-    // Fire tracking before DOM mutation
+function postLead(data) {
+    return fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(data)
+    });
+}
+
+function trackLead() {
     if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', { 'send_to': 'G-QX01307QV4' });
         gtag('event', 'conversion', { 'send_to': 'AW-18033548473/Z4jJCJTeo6EcELm5iJdD' });
     }
-    var successHtml =
-        '<div class="form-success">' +
-        '  <div class="success-icon">&#10003;</div>' +
-        '  <h4>Thank You!</h4>' +
-        '  <p>Our property consultant will reach out to you shortly.</p>' +
-        '</div>';
-    // The popup is reused, so hide its form instead of replacing it
-    if (container.classList.contains('modal-card')) {
-        container.classList.add('submitted');
-        container.insertAdjacentHTML('beforeend', successHtml);
-    } else {
-        container.innerHTML = successHtml;
-    }
 }
 
 function submitToSheet(data, submitBtn, successContainer) {
-    submitBtn.disabled = true;
     var original = submitBtn.textContent;
+    var error = submitBtn.parentNode.querySelector('.form-error');
+    if (error) error.remove();
+    submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting\u2026';
 
-    fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(data)
-    })
-    .then(function () {
-        showSuccess(successContainer);
-        // Trigger download if this context has a download asset
-        var ctx = Object.values(MODAL_CONTEXTS).find(function (c) { return c.type === data.formType; });
-        if (ctx && ctx.download) {
-            var link = document.createElement('a');
-            link.href = ctx.download.href;
-            link.download = ctx.download.filename;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-        // Uncomment the line below once Google Ads conversion tracking is configured:
-        // gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXXXXX/XXXXXXX' });
-    })
-    .catch(function () {
+    postLead(data).then(function () {
+        trackLead();
+        successContainer.innerHTML =
+            '<div class="form-success" role="status">' +
+            '  <div class="success-icon">&#10003;</div>' +
+            '  <h4>Thank You!</h4>' +
+            '  <p>Our property consultant will reach out to you shortly.</p>' +
+            '</div>';
+    }, function () {
         submitBtn.disabled = false;
         submitBtn.textContent = original;
-        alert('Something went wrong. Please try again or call us directly.');
+        submitBtn.insertAdjacentHTML('afterend', '<p class="form-error" role="alert">Could not send. Please try again.</p>');
     });
 }
 
@@ -270,17 +217,6 @@ if (ctaForm) {
         var data = collectFormData(this, 'cta');
         var btn = this.querySelector('[type="submit"]');
         submitToSheet(data, btn, this.closest('.cta-form-container'));
-    });
-}
-
-// ── Popup Form ────────────────────────────────────────────────
-if (popupForm) {
-    popupForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!validatePhone(this)) return;
-        var data = collectFormData(this, modalFormType.value, modalProject);
-        var btn = this.querySelector('[type="submit"]');
-        submitToSheet(data, btn, this.closest('.modal-card'));
     });
 }
 

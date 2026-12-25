@@ -185,7 +185,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=20261228">
+    <link rel="stylesheet" href="/style.css?v=20261229">
 </head>
 
 <body data-project="">
@@ -200,7 +200,7 @@
                 <a href="#compare">Compare</a>
                 <a href="#faq">FAQ</a>
             </div>
-            <button class="btn btn-gold nav-enquire" data-modal="enquiry">Enquire Now</button>
+            <button class="btn btn-gold nav-enquire" data-chat="">Enquire Now</button>
             <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -211,7 +211,7 @@
             <a href="/sobha-aurelia/">Aurelia</a>
             <a href="#compare">Compare</a>
             <a href="#faq">FAQ</a>
-            <button class="btn btn-gold-solid" data-modal="enquiry">Enquire Now</button>
+            <button class="btn btn-gold-solid" data-chat="">Enquire Now</button>
         </div>
     </nav>
 
@@ -297,7 +297,7 @@
                         <p class="project-rera">RERA: PRM/KA/RERA/1250/304/PR/080526/008634, 008635, 008636, 008637, 008638, 008639</p>
                         <div class="project-actions">
                             <a class="btn btn-navy" href="/sobha-one-world/">View Project</a>
-                            <button class="btn btn-gold" data-modal="enquiry" data-project="Sobha One World">Enquire</button>
+                            <button class="btn btn-gold" data-chat="" data-project="Sobha One World">Enquire</button>
                         </div>
                     </article>
                     <article class="project-card reveal reveal-delay-2">
@@ -313,7 +313,7 @@
                         <p class="project-rera">RERA: PRM/KA/RERA/1251/446/PR/091226/009161, 009162, 009163, 009164</p>
                         <div class="project-actions">
                             <a class="btn btn-navy" href="/sobha-parqcity/">View Project</a>
-                            <button class="btn btn-gold" data-modal="enquiry" data-project="Sobha ParqCity">Enquire</button>
+                            <button class="btn btn-gold" data-chat="" data-project="Sobha ParqCity">Enquire</button>
                         </div>
                     </article>
                     <article class="project-card reveal reveal-delay-3">
@@ -329,7 +329,7 @@
                         <p class="project-rera">RERA: PRM/KA/RERA/1251/446/PR/221226/009196, 009197</p>
                         <div class="project-actions">
                             <a class="btn btn-navy" href="/sobha-aurelia/">View Project</a>
-                            <button class="btn btn-gold" data-modal="enquiry" data-project="Sobha Aurelia">Enquire</button>
+                            <button class="btn btn-gold" data-chat="" data-project="Sobha Aurelia">Enquire</button>
                         </div>
                     </article>
                 </div>
@@ -466,59 +466,8 @@
         </div>
     </footer>
 
-    <!-- ── Popup Modal ── -->
-    <div id="popupModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-card">
-            <button class="modal-close" aria-label="Close">&times;</button>
-            <div class="modal-badge" id="modalBadge">Sobha Bengaluru</div>
-            <h3 id="modalTitle">Express Your Interest</h3>
-            <p id="modalSubtitle">Register now for current pricing and unit availability.</p>
-            <form id="popupForm" class="lead-form">
-                <input type="hidden" id="modalFormType" name="formType" value="popup-enquiry">
-                <div class="form-group">
-                    <input type="text" name="fullName" autocomplete="name" aria-label="Full name" placeholder="Full Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" autocomplete="email" aria-label="Email address" placeholder="Email Address" required>
-                </div>
-                <div class="form-group">
-                    <input type="tel" name="phone" autocomplete="tel-national" aria-label="10-digit mobile number" placeholder="10-digit Mobile Number" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9">
-                </div>
-                <div class="form-group">
-                    <select name="project" required aria-label="Project">
-                        <option value="" disabled selected>Select Project</option>
-                        <option value="Sobha One World">Sobha One World</option>
-                        <option value="Sobha ParqCity">Sobha ParqCity</option>
-                        <option value="Sobha Aurelia">Sobha Aurelia</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <select name="configuration" aria-label="Configuration">
-                        <option value="" disabled selected>Interested Configuration</option>
-                        <option value="1 BHK">1 BHK</option>
-                        <option value="2 BHK">2 BHK</option>
-                        <option value="3 BHK">3 BHK</option>
-                        <option value="4 BHK">4 BHK</option>
-                    </select>
-                </div>
-                <button type="submit" id="modalSubmitBtn" class="btn btn-gold-solid full-width">Submit Enquiry</button>
-                <p class="form-disclaimer" id="modalRera">Your details are secure with us.</p>
-            </form>
-        </div>
-    </div>
-
-    <!-- ── WhatsApp FAB ── -->
-    <a href="https://wa.me/919730371370"
-       class="whatsapp-fab"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with us on WhatsApp">
-        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" fill="#fff">
-            <path d="M16.003 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.6 4.46 1.73 6.4L3.2 28.8l6.57-1.72a12.74 12.74 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.06A12.71 12.71 0 0 0 16.003 3.2zm0 23.04h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.03 1.06 1.08-3.93-.25-.4a10.56 10.56 0 0 1-1.62-5.66c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.5 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54l-.61-.01c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.25 3.44 5.45 4.82.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/>
-        </svg>
-    </a>
-
-    <script src="/script.js?v=20261228" defer></script>
+    <script src="/script.js?v=20261229" defer></script>
+    <script src="/chatbot.js?v=20261229" defer></script>
 </body>
 
 </html>
