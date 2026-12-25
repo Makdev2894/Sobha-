@@ -143,3 +143,13 @@
 | Google Ads | `AW-18033548473` |
 | Conversion label | `Z4jJCJTeo6EcELm5iJdD` |
 | GSC verification | `google2a9aad1626ef5ad7` |
+
+---
+
+## Facts and Search (25 Dec 2026)
+
+- One World facts come from sobha.com, Sobha's brochure and floor-plan PDFs, and the Karnataka RERA register: 48 acres 15.32 guntas, 14 wings, 3,484 homes, six RERA phases. Sobha's own material does not state 300 acres, so it appears only as "reported".
+- Sizes sold as 740, 1,070 sq. ft. and so on are **saleable** area. Carpet area is in its own column.
+- When facts change, update the visible text, the FAQ, the JSON-LD block, `llms.txt`, the "Updated" date and `sitemap.xml` together.
+- The 32-character `.txt` file is the IndexNow key for Bing. Keep it.
+- `firebase.json` holds the redirects (`/sobha-mullur`, `/sobha-hoskote`) and image caching.

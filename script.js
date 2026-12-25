@@ -25,8 +25,8 @@ var DEFAULT_PROJECT = 'Sobha One World';
 var PROJECTS = {
     'Sobha One World': {
         badge: 'Now Selling',
-        rera:  'PRM/KA/RERA/1250/304/PR/080526/008634',
-        sizes: { '1 BHK': '740 sq.ft', '2 BHK': '1070 - 1200 sq.ft', '3 BHK': '1525 - 1825 sq.ft', '4 BHK': '2100 - 2425 sq.ft' }
+        rera:  'PRM/KA/RERA/1250/304/PR/080526/008634 to 008639',
+        sizes: {}
     },
     'Sobha ParqCity': {
         badge: 'RERA Approved',
