@@ -21,7 +21,7 @@ var PROJECTS = ['Sobha One World', 'Sobha ParqCity', 'Sobha Aurelia'];
 var pageProject = PROJECTS.indexOf(document.body.dataset.project) !== -1 ? document.body.dataset.project : '';
 
 // ── Chat ──────────────────────────────────────────────────────
-// chatbot.js draws the chat from window.LPCHAT. It opens only when tapped.
+// chatbot.js draws the chat from window.LPCHAT. It opens by itself after 5 seconds, once per session.
 // Keep these answers in step with the facts on each page.
 var AGENT_LINE = 'Propterra Advisors, authorised marketing partner. K-RERA agent PRM/KA/RERA/1251/309/AG/260428/007167. ';
 var CHATS = {
@@ -79,7 +79,8 @@ window.LPCHAT = {
     disclosure: chat.disclosure,
     topics: chat.topics,
     whatsapp: '919730371370',
-    autoOpenMs: 0,     // never opens by itself
+    autoOpenMs: 5000,  // opens by itself once per session, across all pages
+    blockers: '.mobile-nav.open',   // wait while the phone menu is open
     theme: { dark: '#0a1628', accent: '#c9a96e', onAccent: '#0a1628', font: "'Outfit', sans-serif" },
     avoid: '#heroLeadForm button[type="submit"], #ctaLeadForm button[type="submit"]',
     submit: function (lead) {
@@ -185,6 +186,8 @@ function submitToSheet(data, submitBtn, successContainer) {
 
     postLead(data).then(function () {
         trackLead();
+        // chatbot.js reads this, so the chat does not open for someone who has just enquired
+        try { sessionStorage.setItem('lead_captured', '1'); } catch (e) { /* storage unavailable */ }
         successContainer.innerHTML =
             '<div class="form-success" role="status">' +
             '  <div class="success-icon">&#10003;</div>' +
