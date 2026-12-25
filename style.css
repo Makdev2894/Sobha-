@@ -324,10 +324,7 @@ h3 { font-size: 1.75rem; }
 .hero {
     position: relative;
     min-height: 100vh;
-    background-image: url('hero-bg.webp');
-    background-size: cover;
-    background-position: center 30%;
-    background-attachment: fixed;
+    background-color: var(--navy);
     display: flex;
     align-items: center;
     padding-top: 90px;
@@ -477,14 +474,14 @@ h3 { font-size: 1.75rem; }
     box-shadow: 0 32px 64px rgba(0,0,0,0.3);
 }
 
-.hero-form-card h3 {
+.hero-form-card h3, .form-title {
     color: var(--white);
     font-size: 1.6rem;
     font-weight: 400;
     margin-bottom: 6px;
 }
 
-.hero-form-card > p {
+.hero-form-card > p:not(.form-title) {
     color: var(--text-light-muted);
     font-size: 0.88rem;
     margin-bottom: 24px;
@@ -1116,7 +1113,7 @@ h3 { font-size: 1.75rem; }
     border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 
-.footer-brand h2 {
+.footer-brand .footer-name {
     color: var(--white);
     font-family: var(--font-body);
     font-size: 1.1rem;
@@ -1802,9 +1799,6 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 }
 
 /* ── Search and answer content ───────────────────────────── */
-@media (max-width: 768px) {
-    .hero:not(.hero--project) { background-image: url('hero-bg-mobile.webp'); }
-}
 
 .page-meta { background: var(--cream); border-bottom: 1px solid var(--border-fine); font-size: 0.85rem; color: #555; }
 .page-meta .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-top: 12px; padding-bottom: 12px; }
@@ -1843,19 +1837,18 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 @media (max-width: 768px) { .swipe-hint { display: block; } }
 
 /* ── Project heroes with artwork ──────────────────────────── */
-.hero--parqcity { --scene: url('hero-parqcity.webp'); --scene-m: url('hero-parqcity-mobile.webp'); --ground: #0a111e; --shade: 10, 20, 36; }
-.hero--aurelia  { --scene: url('hero-aurelia.webp');  --scene-m: url('hero-aurelia-mobile.webp');  --ground: #1b1218; --shade: 28, 18, 24; }
+.hero--parqcity { --ground: #0a111e; --shade: 10, 20, 36; }
+.hero--aurelia  {  --ground: #1b1218; --shade: 28, 18, 24; }
 
 .hero--parqcity, .hero--aurelia {
     min-height: 100vh;
     padding: 130px 0 90px;
-    background-color: var(--ground);
-    background-image:
+    background: var(--ground);
+}
+.hero--parqcity .hero-overlay, .hero--aurelia .hero-overlay {
+    background:
         linear-gradient(rgba(var(--shade), 0.75), rgba(var(--shade), 0) 150px),
-        linear-gradient(90deg, rgba(var(--shade), 0.94) 0%, rgba(var(--shade), 0.84) 36%, rgba(var(--shade), 0) 60%),
-        var(--scene);
-    background-size: cover;
-    background-position: center bottom;
+        linear-gradient(90deg, rgba(var(--shade), 0.94) 0%, rgba(var(--shade), 0.84) 36%, rgba(var(--shade), 0) 60%);
 }
 @media (max-width: 768px) { .hero--parqcity .hero-subtitle, .hero--aurelia .hero-subtitle { margin-bottom: 0; line-height: 1.6; } }
 .hero--parqcity .hero-title em, .hero--aurelia .hero-title em { display: block; }
@@ -1875,18 +1868,12 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 }
 
 @media (max-width: 1000px) {
-    .hero--parqcity, .hero--aurelia {
-        background-image: linear-gradient(rgba(var(--shade), 0.6), rgba(var(--shade), 0.3)), var(--scene);
-    }
+    .hero--parqcity .hero-overlay, .hero--aurelia .hero-overlay { background: linear-gradient(rgba(var(--shade), 0.6), rgba(var(--shade), 0.3)); }
 }
 @media (max-width: 768px) {
-    .hero--parqcity, .hero--aurelia {
-        padding: 120px 0 60px;
-        background-image: linear-gradient(rgba(var(--shade), 0.5), rgba(var(--shade), 0) 420px), var(--scene-m);
-        background-size: 100% auto;
-        background-position: top center;
-        background-repeat: no-repeat;
-    }
+    .hero--parqcity, .hero--aurelia { padding: 120px 0 60px; }
+    .hero--parqcity .hero-overlay, .hero--aurelia .hero-overlay { background: linear-gradient(rgba(var(--shade), 0.5), rgba(var(--shade), 0) 420px); }
+    .hero--parqcity .hero-media img, .hero--aurelia .hero-media img { height: auto; }
     .hero--parqcity .hero-stats, .hero--aurelia .hero-stats {
         margin-top: 180px;
         padding: 12px 0;
@@ -1896,3 +1883,48 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 }
 
 @media (max-width: 768px) { .hero-art-note { text-align: center; left: 24px; } }
+
+.form-title { font-family: var(--font-heading); line-height: 1.15; }
+
+/* Hero images are real <img> tags so search engines can read them */
+.hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+/* ── Main page logo and hero ─────────────────────────────── */
+.logo--main img { display: block; height: 46px; width: auto; }
+
+.hero--home { background: radial-gradient(120% 90% at 85% 10%, var(--navy-light) 0%, var(--navy) 62%); padding: 130px 0 70px; }
+.hero--home .hero-content { grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; }
+.hero--home .hero-subtitle { margin-bottom: 28px; color: rgba(255,255,255,0.82); }
+
+.hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.hero-cards a { position: relative; overflow: hidden; height: 270px; border: 1px solid var(--border-gold); color: var(--white); }
+.hero-cards img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; transition: transform 0.6s ease; }
+.hero-cards a:hover img, .hero-cards a:focus-visible img { transform: scale(1.05); }
+.hero-card-text { position: absolute; inset: auto 0 0; padding: 70px 14px 14px; font-size: 0.82rem; line-height: 1.5; background: linear-gradient(transparent, rgba(10,22,40,0.94) 58%); }
+.hero-card-text > * { display: block; }
+.hero-card-text strong { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 400; line-height: 1.3; color: var(--champagne-light); }
+
+.explain--wide { max-width: 860px; }
+.explain ul { list-style: none; }
+.explain li { padding: 12px 0; border-top: 1px solid var(--border-fine); color: var(--text-muted); }
+.explain li strong { color: var(--navy); font-weight: 500; }
+
+@media (max-width: 1150px) { .logo--main img { height: 40px; } }
+@media (max-width: 992px) {
+    .hero--home .hero-content { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+    .hero--home { padding: 112px 0 56px; }
+    .hero-cards { grid-template-columns: 1fr; gap: 10px; text-align: left; }
+    .hero-cards a { height: 124px; }
+    .hero-card-text { inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 14px 18px; background: linear-gradient(90deg, rgba(10,22,40,0.93) 35%, rgba(10,22,40,0.1)); }
+    .hero-card-text strong { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-cards img { transition: none; } }
