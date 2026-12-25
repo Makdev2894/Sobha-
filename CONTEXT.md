@@ -31,7 +31,7 @@
 | Sobha Aurelia (earlier "Sobha Mullur") | `/sobha-aurelia/` | RERA numbers, wings and dates from the Karnataka RERA portal |
 
 - Sizes, nearby distances, and Aurelia land and home count come from broker sites. Replace them with Sobha's own figures when available.
-- Prices for ParqCity and Aurelia are "on request". Aurelia has no confirmed launch date.
+- ParqCity starts at Rs 2 Cr per sobha.com; Aurelia is "on request". Aurelia has no confirmed launch date.
 - Every form sends a `project` value. The names in `PROJECTS` in `script.js` must match `PROJECTS` in the Apps Script (`PROPTERRA_CRM/appscripts/sobha-world-city-hoskote.gs`).
 - The live Apps Script keeps the CRM key in its code; the saved copy reads it from Script Properties. Do not paste the saved copy over the live one without setting that property first.
 - When `script.js` or `style.css` changes, update the `?v=` number in all four pages.
@@ -153,3 +153,5 @@
 - When facts change, update the visible text, the FAQ, the JSON-LD block, `llms.txt`, the "Updated" date and `sitemap.xml` together.
 - The 32-character `.txt` file is the IndexNow key for Bing. Keep it.
 - `firebase.json` holds the redirects (`/sobha-mullur`, `/sobha-hoskote`) and image caching.
+- ParqCity home types, sizes and starting price match sobha.com (25 Dec 2026). Sobha's floor-plan PDF also shows a 769 sq. ft. 1 BHK in Wing 19, but Sobha does not advertise it.
+- ParqCity hero is Sobha's own banner. The Aurelia hero shows the earlier Mullur/Biopolis concept, so keep its caption until official art is available.
