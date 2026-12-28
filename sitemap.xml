@@ -6,6 +6,14 @@
     <image:image><image:loc>https://sobhaofficial.co.in/card-one-world.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/card-parqcity.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/card-aurelia.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/chartered-birdsong-card.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sacred-grove-card.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-one-world/</loc>
@@ -45,5 +53,122 @@
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://sobhaofficial.co.in/hero-aurelia.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-aurelia-location-map.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-neopolis/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-entrance.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-towers-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-towers-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-aqua-park.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-clubhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-olympus-plaza.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-santorini-village.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-cascading-waters.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-picnic-park.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-living-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-location-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-neopolis-construction-photo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-townpark/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-hamptons-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-central-park.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-cricket-ground.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-club-hamptons.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-club-madison.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-lap-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-alfresco-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-sports-plaza.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-town-centre.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-park-trail.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-living-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-location-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-townpark-construction-photo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-ayana/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-elevation.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-swimming-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-tranquillity-valley.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-isla-verde.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-bamboo-bower.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-balcony-view.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-entrance-lobby.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-living-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-bathroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-ayana-master-plan.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-infinia/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-night-elevation.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-swimming-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-clubhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-firefly-atrium.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-living-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-kids-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-infinia-location-map.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-magnus/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-evening-elevation.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-clubhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-swimming-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-amphitheatre.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-eco-pavilion.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-lobby.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-games-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-multipurpose-hall.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-living-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-master-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-kitchen.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-balcony.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-magnus-master-plan.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sobha-altair/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-towers.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-clubhouse.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-swimming-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-balconies.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-lobby.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-living-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-dining-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-master-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-altair-location-map.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/chartered-birdsong/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/chartered-birdsong-boulevard.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/chartered-birdsong-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/chartered-birdsong-location-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/chartered-birdsong-construction-photo.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sobhaofficial.co.in/sacred-grove/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sacred-grove-park.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sacred-grove-location-map.webp</image:loc></image:image>
   </url>
 </urlset>
