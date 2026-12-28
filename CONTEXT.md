@@ -153,7 +153,7 @@
 - The 32-character `.txt` file is the IndexNow key for Bing. Keep it.
 - `firebase.json` holds the redirects (`/sobha-mullur`, `/sobha-hoskote`) and image caching.
 - ParqCity has 1, 2, 3 and 4 BHK homes (sobha.com says so, and the floor plans show the 769 sq. ft. 1 BHK). Sobha's price is "Starting from INR 2 Cr.*" with no size stated.
-- Pictures are in `images/`. One World art is from Sobha's brochure; ParqCity art, plans and master plan are from sobha.com. Keep the "Artist's impression" labels. One World floor plans stay behind the chat.
+- Pictures are in `images/`. One World art is from Sobha's brochure; ParqCity art, plans and master plan are from sobha.com. Keep the "Artist's impression" labels. All floor plans stay behind the chat form (owner's decision, 28 Dec 2026): show only blurred previews, never link the PDFs, and keep them out of the sitemap.
 - Location maps are drawn from OpenStreetMap data; keep the credit on them. The Aurelia map shows the Mullur area only, because Sobha has not published the exact site.
 - One World sales figures come from Sobha's October 2026 investor call and will date quickly. Metro status was checked on 28 December 2026.
 - Images are cached for 30 days: give a changed picture a new filename.
