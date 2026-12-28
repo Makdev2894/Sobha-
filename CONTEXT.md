@@ -83,4 +83,7 @@
 
 - Aurelia: official pictures, launch date, price list, exact site location. The hero shows Sobha's earlier concept, so keep its caption.
 - ParqCity: price for each home size.
-- Ask Google and Bing to re-check the pages updated on 28 December 2026 (offered, not yet done).
+
+## Search Submissions
+
+- 28 December 2026: all four pages sent to Google (Search Console, Request Indexing) and Bing (IndexNow). All four were already indexed by Google. Repeat only after a real content change.
