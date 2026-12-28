@@ -42,9 +42,9 @@ var CHATS = {
         disclosure: AGENT_LINE + 'Project RERA PRM/KA/RERA/1251/446/PR/091226/009161 to 009164.',
         topics: [
             { label: 'Price', intent: 'pricing', answer: ['Sobha lists a starting price of \u20b92 Cr.', 'The price depends on the home size, floor and wing.'] },
-            { label: 'Home sizes', intent: 'floorplan', button: 'Request floor plans', answer: ['2, 3 and 4 BHK homes of 1,113 to 2,898 sq. ft. saleable area.', 'RERA carpet area is about 714 to 1,801 sq. ft.'] },
+            { label: 'Home sizes', intent: 'floorplan', button: 'Request floor plans', answer: ['1, 2, 3 and 4 BHK homes of 769 to 2,898 sq. ft. saleable area.', 'RERA carpet area is about 482 to 1,801 sq. ft.'] },
             { label: 'Completion date', intent: 'completion', button: 'Request a call back', answer: ['The RERA completion dates run from 30 June 2033 for Phase 1 to 30 June 2035 for Phase 4.'] },
-            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Hennur Road, North Bengaluru 560077.', 'Bhartiya City is about 5 km away and Manyata Tech Park about 8 km.'] },
+            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Hennur Road, North Bengaluru 560077.', 'Bhartiya City is about 2.5 km away and Manyata Tech Park about 8 km.'] },
             { label: 'Site visit', intent: 'site-visit' }
         ]
     },
@@ -55,7 +55,7 @@ var CHATS = {
             { label: 'Launch updates', intent: 'launch', button: 'Tell me when it launches', answer: ['Sobha has not announced a launch date that we can confirm.', 'Karnataka RERA approved the project on 22 December 2026.'] },
             { label: 'Price', intent: 'pricing', button: 'Send me the price list', answer: ['There is no official price list yet. We can send it to you once it is out.'] },
             { label: 'Completion date', intent: 'completion', button: 'Request a call back', answer: ['The RERA completion dates are 31 October 2032 for Phase 1 and 31 December 2033 for Phase 2.'] },
-            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is at Mullur, off Sarjapur Road, 560035.', 'The Wipro campus at Kodathi is about 1.5 km away.'] }
+            { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is at Mullur, off Sarjapur Road, 560035.', 'The Wipro campus at Kodathi is about 2 km away.'] }
         ]
     },
     // Main page: the visitor picks a project, and the lead is filed under it
@@ -65,7 +65,7 @@ var CHATS = {
         disclosure: AGENT_LINE,
         topics: [
             { label: 'Sobha One World', intent: 'project-one-world', project: 'Sobha One World', button: 'Send me the details', answer: ['1 to 4 BHK homes on Old Madras Road, Hoskote, from \u20b91.09 Cr.', 'Prices are indicative. First phase due 31 July 2032.'] },
-            { label: 'Sobha ParqCity', intent: 'project-parqcity', project: 'Sobha ParqCity', button: 'Send me the details', answer: ['2, 3 and 4 BHK homes on Hennur Road, from \u20b92 Cr as listed by Sobha.', 'First phase due 30 June 2033.'] },
+            { label: 'Sobha ParqCity', intent: 'project-parqcity', project: 'Sobha ParqCity', button: 'Send me the details', answer: ['1 to 4 BHK homes on Hennur Road, from \u20b92 Cr as listed by Sobha.', 'First phase due 30 June 2033.'] },
             { label: 'Sobha Aurelia', intent: 'project-aurelia', project: 'Sobha Aurelia', button: 'Send me the details', answer: ['1 to 4 BHK homes at Mullur, off Sarjapur Road.', 'The price list and launch date are not out yet. First phase due 31 October 2032.'] }
         ]
     }

@@ -1763,3 +1763,43 @@ a.timeline-item:hover .timeline-date { text-decoration: underline; text-underlin
 @media (prefers-reduced-motion: reduce) { .hero-cards img { transition: none; } }
 
 .form-error { grid-column: 1 / -1; margin-top: 10px; color: #ffb4a8; font-size: 0.88rem; text-align: center; }
+
+/* ── Pictures, plans and zones ───────────────────────────── */
+.section-lead { max-width: 680px; margin: 18px auto 0; color: var(--text-muted); line-height: 1.7; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.photo-grid figure { margin: 0; }
+.photo-grid img { display: block; width: 100%; height: auto; object-fit: cover; }
+.photo-grid--32 img { aspect-ratio: 3 / 2; }
+.photo-grid--43 img { aspect-ratio: 4 / 3; }
+.photo-grid--plans { grid-template-columns: repeat(4, 1fr); }
+.photo-grid--plans img { border: 1px solid var(--border-fine); }
+.photo-grid figcaption { margin-top: 10px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+.photo-grid figcaption strong { display: block; color: var(--navy); font-weight: 600; }
+.photo-grid--plans + .table-note { margin-bottom: 28px; text-align: center; }
+.zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 36px; }
+.zone { border-top: 1px solid var(--champagne); padding-top: 18px; }
+.zone h3 { margin-bottom: 8px; color: var(--navy); font-size: 1.2rem; }
+.zone p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; }
+.plan-image { display: block; max-width: 1040px; margin: 0 auto 40px; }
+.plan-image img, .area-map { display: block; width: 100%; height: auto; border: 1px solid var(--border-fine); }
+.area-map { margin: 22px 0 26px; }
+.explain--left { margin: 28px 0 0; max-width: none; text-align: left; }
+
+@media (max-width: 992px) {
+    .photo-grid--plans, .zone-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
+    .photo-grid figcaption { font-size: 0.82rem; }
+}
+
+@media (max-width: 560px) {
+    .zone-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.wings-table td:nth-child(3) { color: inherit; font-family: var(--font-body); font-weight: 400; }
+@media (max-width: 560px) {
+    .price-table.wings-table { min-width: 0; }
+    .price-table.wings-table th, .price-table.wings-table td { padding: 13px 10px; letter-spacing: 0.02em; }
+}

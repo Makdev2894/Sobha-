@@ -2,26 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sobhaofficial.co.in/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://sobhaofficial.co.in/card-one-world.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/card-parqcity.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/card-aurelia.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-one-world/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://sobhaofficial.co.in/hero-bg.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/amenities.webp</image:loc></image:image>
     <image:image><image:loc>https://sobhaofficial.co.in/one-world-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-aerial-view.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-entrance-gateway.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-podium-landscape.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-towers-night.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-oneworld-plaza.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-cricket-ground.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-leisure-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-tranquillity-falls.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-sports-courts.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-living-dining.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-master-bedroom.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-one-world-kitchen.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-parqcity/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://sobhaofficial.co.in/hero-parqcity.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-towers-day.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-towers-evening.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-swimming-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-sky-walk.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-life-plaza.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-jacaranda-boulevard.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-floor-plan-1-bhk.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-floor-plan-2-bhk-luxe.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-floor-plan-3-bhk-luxe.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-floor-plan-4-bhk-luxe.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-master-plan.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-parqcity-location-map.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://sobhaofficial.co.in/sobha-aurelia/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://sobhaofficial.co.in/hero-aurelia.webp</image:loc></image:image>
+    <image:image><image:loc>https://sobhaofficial.co.in/images/sobha-aurelia-location-map.webp</image:loc></image:image>
   </url>
 </urlset>
