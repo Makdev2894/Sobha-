@@ -6,7 +6,8 @@
       "**/.*",
       "**/.*/**",
       "**/node_modules/**",
-      "CONTEXT.md"
+      "CONTEXT.md",
+      "Tentative Floor plans.pdf"
     ],
     "redirects": [
       {
@@ -36,6 +37,24 @@
           {
             "key": "Cache-Control",
             "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "**/*.pdf",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
+        "source": "/Master Plan.png",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
           }
         ]
       }

@@ -42,7 +42,7 @@ var CHATS = {
         disclosure: AGENT_LINE + 'Project RERA PRM/KA/RERA/1251/446/PR/091226/009161 to 009164.',
         topics: [
             { label: 'Price', intent: 'pricing', answer: ['Sobha lists a starting price of \u20b92 Cr.', 'The price depends on the home size, floor and wing.'] },
-            { label: 'Home sizes', intent: 'floorplan', button: 'Request floor plans', answer: ['1, 2, 3 and 4 BHK homes of 769 to 2,898 sq. ft. saleable area.', 'RERA carpet area is about 482 to 1,801 sq. ft.'] },
+            { label: 'Floor plans and sizes', intent: 'floorplan', file: '/SOBHA_ParqCity_Floor_Plans.pdf', fileLabel: 'Download floor plans', button: 'Get the floor plans', answer: ['1, 2, 3 and 4 BHK homes of 769 to 2,898 sq. ft. saleable area.', 'RERA carpet area is about 482 to 1,801 sq. ft.'] },
             { label: 'Completion date', intent: 'completion', button: 'Request a call back', answer: ['The RERA completion dates run from 30 June 2033 for Phase 1 to 30 June 2035 for Phase 4.'] },
             { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Hennur Road, North Bengaluru 560077.', 'Bhartiya City is about 2.5 km away and Manyata Tech Park about 8 km.'] },
             { label: 'Site visit', intent: 'site-visit' }
