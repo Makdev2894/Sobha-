@@ -32,7 +32,6 @@ var CHATS = {
             { label: 'Price', intent: 'pricing', answer: ['1 BHK from \u20b91.09 Cr, 2 BHK from \u20b91.58 Cr, 3 BHK from \u20b92.25 Cr and 4 BHK from \u20b93.14 Cr.', 'Prices are indicative and vary by floor and wing.'] },
             { label: 'Floor plans', intent: 'floorplan', file: '/SOBHA_OneWorld_Merged.pdf', fileLabel: 'Download floor plans', button: 'Get the floor plans' },
             { label: 'Brochure', intent: 'brochure', file: '/SOBHA%20OneWorld%20Main%20Brochure.pdf', fileLabel: 'Download brochure' },
-            { label: 'Master plan', intent: 'masterplan', file: '/Master%20Plan.png', fileLabel: 'Download master plan', button: 'Get the master plan' },
             { label: 'Location', intent: 'location', button: 'Request a call back', answer: ['It is on Old Madras Road, near the Hoskote Toll Gate.', 'Orion Uptown Mall is about 2 km away and ITPL, Whitefield about 10 km.'] },
             { label: 'Site visit', intent: 'site-visit' }
         ]
