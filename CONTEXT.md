@@ -145,14 +145,18 @@
 
 ---
 
-## Facts and Search (25 Dec 2026)
+## Facts and Search (28 Dec 2026)
 
 - One World facts come from sobha.com, Sobha's brochure and floor-plan PDFs, and the Karnataka RERA register: 48 acres 15.32 guntas, 14 wings, 3,484 homes, six RERA phases. Sobha's own material does not state 300 acres, so it appears only as "reported".
 - Sizes sold as 740, 1,070 sq. ft. and so on are **saleable** area. Carpet area is in its own column.
 - When facts change, update the visible text, the FAQ, the JSON-LD block, `llms.txt`, the "Updated" date and `sitemap.xml` together.
 - The 32-character `.txt` file is the IndexNow key for Bing. Keep it.
 - `firebase.json` holds the redirects (`/sobha-mullur`, `/sobha-hoskote`) and image caching.
-- ParqCity home types, sizes and starting price match sobha.com (25 Dec 2026). Sobha's floor-plan PDF also shows a 769 sq. ft. 1 BHK in Wing 19, but Sobha does not advertise it.
+- ParqCity has 1, 2, 3 and 4 BHK homes (sobha.com says so, and the floor plans show the 769 sq. ft. 1 BHK). Sobha's price is "Starting from INR 2 Cr.*" with no size stated.
+- Pictures are in `images/`. One World art is from Sobha's brochure; ParqCity art, plans and master plan are from sobha.com. Keep the "Artist's impression" labels. One World floor plans stay behind the chat.
+- Location maps are drawn from OpenStreetMap data; keep the credit on them. The Aurelia map shows the Mullur area only, because Sobha has not published the exact site.
+- One World sales figures come from Sobha's October 2026 investor call and will date quickly. Metro status was checked on 28 December 2026.
+- Images are cached for 30 days: give a changed picture a new filename.
 - ParqCity hero is Sobha's own banner. The Aurelia hero shows the earlier Mullur/Biopolis concept, so keep its caption until official art is available.
 - Main page logo is `logo-bengaluru.svg` (three towers, one per project, beside Sobha's unaltered wordmark). Main page hero uses `card-*.webp`.
 - Hero images are real `<img>` tags with alt text, so search engines can read them. Do not move them back into CSS.
